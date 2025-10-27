@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "Shared Dashboard - Whiteboard";
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        #board {
+            border: 1px solid #333;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .toolbar {
+            margin: 10px 0;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        #textInput {
+            position: absolute;
+            display: none;
+            z-index: 10;
+            border: 1px solid #333;
+            padding: 2px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <h2>@ViewData["Title"]</h2>
+    <div class="toolbar">
+        <label>Color: <input type="color" id="colorPicker" value="#000000" /></label>
+        <label>
+            Size:
+            <select id="sizeSelect">
+                <option value="2">2</option>
+                <option value="4" selected>4</option>
+                <option value="8">8</option>
+                <option value="12">12</option>
+            </select>
+        </label>
+        <button id="drawModeBtn">✏️ Draw</button>
+        <button id="textModeBtn">🅣 Text</button>
+        <button id="clearBtn">Clear</button>
+    </div>
+
+    <canvas id="board" width="1000" height="600"></canvas>
+    <input type="text" id="textInput" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script src="/js/draw.js"></script> 
+</body>
+</html>
